@@ -91,6 +91,7 @@ int main(void)
   MX_UART5_Init();
   MX_TIM5_Init();
   MX_TIM1_Init();
+  MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
   App_Main();
   /* USER CODE END 2 */

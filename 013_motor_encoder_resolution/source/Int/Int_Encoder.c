@@ -3,6 +3,11 @@
 // 更新中断标志位
 uint8_t over_flow_count = 0;
 
+// 定义弱函数
+__weak void Int_Encoder_CallBack(uint32_t Encoder_CNT)
+{
+}
+
 // 编码器:I2C通信从机地址
 #define ENCODER_I2C_ADDR 0x06
 #define ENCODER_I2C_ADDR_WRITE (ENCODER_I2C_ADDR << 1)
@@ -64,10 +69,13 @@ void Int_Encoder_Start(void)
     __HAL_GPIO_EXTI_CLEAR_IT(ENCODER_Z_Pin);
     __HAL_TIM_SET_COUNTER(&htim1, 0);
 
+    // 定时器6开启,每个1ms执行一次
+    HAL_TIM_Base_Start_IT(&htim6);
+
     // 开启主控定时器1,CNT计数,就能知道电机行走实际距离
     // 不能这样开启定时器编码器模式,因为开启中断不是咱么想要更新中断。而是捕获比较【源码】
     // HAL_TIM_Encoder_Start_IT(&htim1, TIM_CHANNEL_ALL);
-    HAL_TIM_Encoder_Start(&htim1, TIM_CHANNEL_1);
+    HAL_TIM_Encoder_Start(&htim1, TIM_CHANNEL_ALL);
     __HAL_TIM_ENABLE_IT(&htim1, TIM_IT_UPDATE);
 }
 
@@ -76,8 +84,15 @@ void Int_Encoder_Stop(void)
 {
     // 关闭主控定时器1,CNT计数,就能知道电机行走实际距离
     // HAL_TIM_Encoder_Stop_IT(&htim1, TIM_CHANNEL_ALL);
-    HAL_TIM_Encoder_Stop(&htim1, TIM_CHANNEL_1);
+    HAL_TIM_Encoder_Stop(&htim1, TIM_CHANNEL_ALL);
     __HAL_TIM_DISABLE_IT(&htim1, TIM_IT_UPDATE);
+
+    // 定时器6关闭,不在提供计数功能
+    HAL_TIM_Base_Stop_IT(&htim6);
+
+    // 每一次编码器关闭,使用数据需要清零操作
+    over_flow_count = 0;
+    __HAL_TIM_SetCounter(&htim1, 0);
 }
 
 // 用于修改编码器分辨率的方法
@@ -134,8 +149,7 @@ static void Int_Encoder_SetResulution(uint16_t resolution)
     printf("resolution:%d\r\n", ((reg_val_h & 0x03) << 8) | reg_val_l);
 }
 
-
-//4.获取编码器数值
+// 4.获取编码器数值
 uint32_t Int_Encoder_GetNumber(void)
 {
 
@@ -145,10 +159,17 @@ uint32_t Int_Encoder_GetNumber(void)
 // 定时器更新中断服务程序,当定时器XCNT计数溢出时候,会执行一次！
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 {
-    printf("over_flow_count");
+
     // 编码器使用定时器统计计数
     if (htim->Instance == TIM1)
     {
         over_flow_count++;
+    }
+
+    // 定时器6,就是用于计数每个1ms执行一次
+    if (htim->Instance == TIM6)
+    {
+        // 此方法每个1ms执行一次,会将编码器计数的数值注入
+        Int_Encoder_CallBack(Int_Encoder_GetNumber());
     }
 }

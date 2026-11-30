@@ -3,6 +3,7 @@
 #include "tim.h"
 #include "gpio.h"
 #include "stdio.h"
+#include "Int_Encoder.h"
 //1.初始化方法
 void Int_Motor_Init(void);
 

@@ -1,10 +1,9 @@
 #include "Int_Motor.h"
-
-// 全局变量:统计PWM个数,电机前进步数
-static uint32_t PWM_Count;
-
 void Int_Motor_Init(void)
 {
+
+    // 1.初始化编码器
+    Int_Encoder_Init();
 }
 // 2.控制电机启动方法
 void Int_Motor_Start(void)
@@ -14,6 +13,10 @@ void Int_Motor_Start(void)
     HAL_GPIO_WritePin(MOTOR_EN_GPIO_Port, MOTOR_EN_Pin, GPIO_PIN_SET);
     // 2.确定电机旋转的方向:正转->手轮  反转->电机方向
     HAL_GPIO_WritePin(MOTOR_DIR_GPIO_Port, MOTOR_DIR_Pin, GPIO_PIN_SET);
+
+    // 开启编码器,可以获取到电机实际行走距离
+    Int_Encoder_Start();
+
     // 3.开启定时器5通道1,输出1KHZ方波
     HAL_TIM_PWM_Start_IT(&htim5, TIM_CHANNEL_1);
 }
@@ -25,19 +28,24 @@ void Int_Motor_Stop(void)
     HAL_GPIO_WritePin(MOTOR_EN_GPIO_Port, MOTOR_EN_Pin, GPIO_PIN_RESET);
     // 关闭外设定时器
     HAL_TIM_PWM_Stop_IT(&htim5, TIM_CHANNEL_1);
+
+    // 关闭编码器
+    Int_Encoder_Stop();
     printf("end\r\n");
 }
 
-// 定时器中断:CNT与CCRX数值相等的时候会执行一次
-// 中断服务程序本质,通知PWM个数,向前走了多少步!
-void HAL_TIM_PWM_PulseFinishedCallback(TIM_HandleTypeDef *htim)
+
+//中断
+
+
+
+// 我重写编码器模块提供弱函数,此函数每个1ms执行一次,而且可以获取到编码器计数值
+void Int_Encoder_CallBack(uint32_t Encoder_CNT)
 {
-    if (htim->Instance == TIM5)
+    printf("encoder_cnt:%d\r\n", Encoder_CNT);
+    uint32_t step = Encoder_CNT / 4096.0 * 1600;
+    if (step >= 18 * 1600)
     {
-        PWM_Count++;
-        if (PWM_Count == 1600)
-        {
-            Int_Motor_Stop();
-        }
+        Int_Motor_Stop();
     }
 }
