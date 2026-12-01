@@ -8,69 +8,69 @@
 #include "usart.h"
 #endif
 
-//µç»ú·½Ïò
+//ç”µæœºæ–¹å‘
 typedef enum
 {
-    MOTOR_DIR1, //Êı×Ö0±íÊ¾Ïòµç»ú·½Ïò
-    HAND_DIR2,  //Êı×Ö1±íÊ¾ÏòÊÖÂÖ·½Ïò
+    MOTOR_DIR1, //æ•°å­—0è¡¨ç¤ºå‘ç”µæœºæ–¹å‘
+    HAND_DIR2,  //æ•°å­—1è¡¨ç¤ºå‘æ‰‹è½®æ–¹å‘
 }MOTOR_DIR_T;
 
-//µç»ú¾àÀë
+//ç”µæœºè·ç¦»
 typedef struct
 {
-    double target_step; //Ä¿±ê²½Êı
-    double current_step;//µ±Ç°²½Êı
-    double acc_step;   //¼ÓËÙ½×¶Î¾àÀë
-    double dec_step;   //¼õËÙ½×¶Î¾àÀë
-    double constant_step; //ºãËÙ½×¶Î¾àÀë
+    double target_step; //ç›®æ ‡æ­¥æ•°
+    double current_step;//å½“å‰æ­¥æ•°
+    double acc_step;   //åŠ é€Ÿé˜¶æ®µè·ç¦»
+    double dec_step;   //å‡é€Ÿé˜¶æ®µè·ç¦»
+    double constant_step; //æ’é€Ÿé˜¶æ®µè·ç¦»
 }MOTOR_DISTANCE_T;
 
-//´¢´æµç»úËÙ¶È
+//å‚¨å­˜ç”µæœºé€Ÿåº¦
 typedef struct
 {
-    double target_speed; //Ä¿±êËÙ¶È£¬×î´óËÙ¶È
-    double current_speed;//µç»úµ±Ç°ËÙ¶È
-    double min_speed;    //×îĞ¡ËÙ¶È
-    double acc;          //¼ÓËÙ¶È
-    double dec;          //¼õËÙ¶È
+    double target_speed; //ç›®æ ‡é€Ÿåº¦ï¼Œæœ€å¤§é€Ÿåº¦
+    double current_speed;//ç”µæœºå½“å‰é€Ÿåº¦
+    double min_speed;    //æœ€å°é€Ÿåº¦
+    double acc;          //åŠ é€Ÿåº¦
+    double dec;          //å‡é€Ÿåº¦
 }MOTOR_SPEED_T;
 
-//µç»ú×´Ì¬
+//ç”µæœºçŠ¶æ€
 typedef enum
 {
-    //µç»ú³õÊ¼»¯×´Ì¬
+    //ç”µæœºåˆå§‹åŒ–çŠ¶æ€
     MOTOR_INIT,
-    //µç»úÔËĞĞ×´Ì¬
+    //ç”µæœºè¿è¡ŒçŠ¶æ€
     MOTOR_RUN,
-    //µç»úÍ£Ö¹×´Ì¬
+    //ç”µæœºåœæ­¢çŠ¶æ€
     MOTOR_STOP,
 }MOTOR_STATE_T;
 
-//¶¨ÒåÒ»¸ö½á¹¹ÌåÓÃÓÚ´¢´æµç»úÏà¹Ø²ÎÊı£º·½Ïò£¬¾àÀë£¬ËÙ¶È
+//å®šä¹‰ä¸€ä¸ªç»“æ„ä½“ç”¨äºå‚¨å­˜ç”µæœºç›¸å…³å‚æ•°ï¼šæ–¹å‘ï¼Œè·ç¦»ï¼Œé€Ÿåº¦
 typedef struct
 {
-    MOTOR_DIR_T motor_dir; //µç»ú·½Ïò
-    MOTOR_DISTANCE_T motor_distance; //µç»ú¾àÀë
-    MOTOR_SPEED_T motor_speed; //µç»úËÙ¶È
-    MOTOR_STATE_T motor_state; //µç»ú×´Ì¬
+    MOTOR_DIR_T motor_dir; //ç”µæœºæ–¹å‘
+    MOTOR_DISTANCE_T motor_distance; //ç”µæœºè·ç¦»
+    MOTOR_SPEED_T motor_speed; //ç”µæœºé€Ÿåº¦
+    MOTOR_STATE_T motor_state; //ç”µæœºçŠ¶æ€
 }MOTOR_PARAMS_T;
 
-//1.µç»ú³õÊ¼»¯
+//1.ç”µæœºåˆå§‹åŒ–
 void Int_Motor_Init(void);
 
-//2.¿ØÖÆµç»úÆô¶¯
+//2.æ§åˆ¶ç”µæœºå¯åŠ¨
 void Int_Motor_Start(MOTOR_DIR_T dir);
 
-//3.¿ØÖÆµç»úÍ£Ö¹
+//3.æ§åˆ¶ç”µæœºåœæ­¢
 void Int_Motor_Stop(void);
 
-//4.µç»ú¹éÁã
+//4.ç”µæœºå½’é›¶
 void Int_Motor_Reset(void);
 
-//5.»ñÈ¡µç»ú×´Ì¬
+//5.è·å–ç”µæœºçŠ¶æ€
 MOTOR_STATE_T Int_Motor_GetState(void);
 
-//6.»ñÈ¡µç»úµ±Ç°ËÙ¶È
+//6.è·å–ç”µæœºå½“å‰é€Ÿåº¦
 double Int_Motor_GetSpeed(void);
 
 #endif /* __INT_MOTOR_H__ */

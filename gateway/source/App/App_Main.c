@@ -1,22 +1,14 @@
 #include "App_Main.h"
 
-void task1(void *arg);
+void console_to_gateway(void *params);
+void gateway_to_console(void *params);
 
 void App_Main(void)
 {
+    //1.用于给电机下发数据任务
+    xTaskCreate(console_to_gateway,"task1",512,NULL,3,NULL);
+    //2.用于上报数据任务
+    //xTaskCreate(gateway_to_console,"task2",512,NULL,3,NULL);
 
-    // 1.创建动态任务
-    xTaskCreate(task1, "task1", 128, NULL, 3, NULL);
-
-    // 2.启动调度器
     vTaskStartScheduler();
-}
-
-// 任务1回调
-void task1(void *arg)
-{
-    Int_W5500_Init();
-    while(1){
-
-    }
 }

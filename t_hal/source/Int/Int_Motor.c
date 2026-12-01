@@ -1,69 +1,69 @@
 #include "Int_Motor.h"
 #define BASE_SPEED 1000
-//½á¹¹Ìå±äÁ¿ÓÃÓÚ´æ´¢µç»úÈ«²¿²ÎÊı£º·½Ïò£¬¾àÀë£¬ËÙ¶È
+//ç»“æ„ä½“å˜é‡ç”¨äºå­˜å‚¨ç”µæœºå…¨éƒ¨å‚æ•°ï¼šæ–¹å‘ï¼Œè·ç¦»ï¼Œé€Ÿåº¦
 static MOTOR_PARAMS_T motor;
-//ĞŞ¸Äµç»ú·½Ïò
+//ä¿®æ”¹ç”µæœºæ–¹å‘
 static void Int_Motor_SetDir(MOTOR_DIR_T dir);
-// ÓÃÓÚÉèÖÃ¾àÀë:½«È¦Êıµ¥Î»×ª»»Îªµç»úĞĞ×ßµÄ²½Êı
+// ç”¨äºè®¾ç½®è·ç¦»:å°†åœˆæ•°å•ä½è½¬æ¢ä¸ºç”µæœºè¡Œèµ°çš„æ­¥æ•°
 static void Int_Motor_SetDistance_turn(double distance_turn);
 void Int_Motor_Init(void)
 {
-    //µç»ú´¦ÓÚ³õÊ¼»¯×´Ì¬
+    //ç”µæœºå¤„äºåˆå§‹åŒ–çŠ¶æ€
     motor.motor_state = MOTOR_INIT;
 
-    //1.ÉèÖÃµç»úµÄ³õÊ¼ËÙ¶È
+    //1.è®¾ç½®ç”µæœºçš„åˆå§‹é€Ÿåº¦
     motor.motor_speed.min_speed = BASE_SPEED;
 
-    //µ±Ç°ËÙ¶ÈÎª×îĞ¡ËÙ¶È
+    //å½“å‰é€Ÿåº¦ä¸ºæœ€å°é€Ÿåº¦
     motor.motor_speed.current_speed = motor.motor_speed.min_speed;
 
-    //¼ÓËÙ¶È
+    //åŠ é€Ÿåº¦
     motor.motor_speed.acc = 2*BASE_SPEED;
 
-    //¼õËÙ¶È
+    //å‡é€Ÿåº¦
     motor.motor_speed.dec = 2*BASE_SPEED;
 }
 
-//2.¿ØÖÆµç»úÆô¶¯·½·¨
+//2.æ§åˆ¶ç”µæœºå¯åŠ¨æ–¹æ³•
 void Int_Motor_Start(MOTOR_DIR_T dir,double distance_turn,double speed)
 {
-    //ÉèÖÃµç»ú×´Ì¬£ºÔËĞĞ×´Ì¬
+    //è®¾ç½®ç”µæœºçŠ¶æ€ï¼šè¿è¡ŒçŠ¶æ€
     motor.motor_state = MOTOR_RUN;
 
     printf("Int_Motor_Start\n");
-    //1.µç»úÇı¶¯µÄÊ¹ÄÜ¿ª¹Ø
+    //1.ç”µæœºé©±åŠ¨çš„ä½¿èƒ½å¼€å…³
     HAL_GPIO_WritePin(MOTOR_EN_GPIO_Port,MOTOR_EN_Pin,GPIO_PIN_SET);
-    //2.È·¶¨µç»úĞı×ªµÄ·½Ïò£ºÕı×ª(¸ßµçÆ½)->ÊÖÂÖ ·´×ª(µÍµçÆ½)->µç»ú
-    //ÉèÖÃµç»ú·½Ïò
+    //2.ç¡®å®šç”µæœºæ—‹è½¬çš„æ–¹å‘ï¼šæ­£è½¬(é«˜ç”µå¹³)->æ‰‹è½® åè½¬(ä½ç”µå¹³)->ç”µæœº
+    //è®¾ç½®ç”µæœºæ–¹å‘
     Int_Motor_SetDir(dir);
 
-    //3.ÉèÖÃµç»úÔË¶¯¾àÀë
+    //3.è®¾ç½®ç”µæœºè¿åŠ¨è·ç¦»
     Int_Motor_SetDistance_turn(distance_turn);
 
-    //4.ÉèÖÃµç»úËÙ¶È
+    //4.è®¾ç½®ç”µæœºé€Ÿåº¦
     motor.motor_speed.target_speed = speed;
-    //ÉèÖÃµç»úËÙ¶È
+    //è®¾ç½®ç”µæœºé€Ÿåº¦
     Int_Motor_SetSpeed();
 
 }
 
 static void Int_Motor_SetDir(MOTOR_DIR_T dir)
 {
-    //´¢´æµç»úÔË¶¯·½Ïò
+    //å‚¨å­˜ç”µæœºè¿åŠ¨æ–¹å‘
     motor.motor_dir = dir;
     if(motor.motor_dir == HAND_DIR2)
     {   
-        //ÊÖÂÖ·½Ïò
+        //æ‰‹è½®æ–¹å‘
         HAL_GPIO_WritePin(MOTOR_DIR_GPIO_Port,MOTOR_DIR_Pin,GPIO_PIN_SET);
     }
     else
     {   
-        //µç»ú·½Ïò
+        //ç”µæœºæ–¹å‘
         HAL_GPIO_WritePin(MOTOR_DIR_GPIO_Port,MOTOR_DIR_Pin,GPIO_PIN_RESET);
     }
 }
 
-// ÓÃÓÚÉèÖÃ¾àÀë:½«È¦Êıµ¥Î»×ª»»Îªµç»úĞĞ×ßµÄ²½Êı
+// ç”¨äºè®¾ç½®è·ç¦»:å°†åœˆæ•°å•ä½è½¬æ¢ä¸ºç”µæœºè¡Œèµ°çš„æ­¥æ•°
 void Int_Motor_SetDistance_turn(double distance_turn){
     if(distance_turn > 30){
         distance_turn = 30;

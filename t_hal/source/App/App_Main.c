@@ -3,10 +3,10 @@
 
 void App_Main_Init(void)
 {   
-    //1.³õÊ¼»¯µç»ú
+    //1.åˆå§‹åŒ–ç”µæœº
     Int_Motor_Init();
 
-    //Æô¶¯µç»ú
+    //å¯åŠ¨ç”µæœº
     Int_Motor_Start(MOTOR_DIR1,20,6000);
 }
 

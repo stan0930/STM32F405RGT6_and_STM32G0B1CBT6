@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define>USE_HAL_DRIVER,STM32G0B1xx</Define>
               <Undefine></Undefine>
-              <IncludePath>../Core/Inc;../Drivers/STM32G0xx_HAL_Driver/Inc;../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G0xx/Include;../Drivers/CMSIS/Include;../source/App;../source/Com;../source/Int;../source/Mid;../source/Mid/FreeRTOS/include;../source/Int/eth;../source/Int/eth/W5500</IncludePath>
+              <IncludePath>../Core/Inc;../Drivers/STM32G0xx_HAL_Driver/Inc;../Drivers/STM32G0xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32G0xx/Include;../Drivers/CMSIS/Include;../source/App;../source/Com;../source/Int;../source/Mid;../source/Mid/FreeRTOS/include;../source/Int/eth;../source/Int/eth/W5500;../source/Int/MQTT;..\source\Int\MQTT\MQTTPacket;..\source\Int\MQTT\MQTTPacket\src;..\source\Com</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -757,10 +757,42 @@
               <FileType>5</FileType>
               <FilePath>..\source\App\App_Main.h</FilePath>
             </File>
+            <File>
+              <FileName>App_Task1.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\App\App_Task1.c</FilePath>
+            </File>
+            <File>
+              <FileName>App_Task1.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\App\App_Task1.h</FilePath>
+            </File>
+            <File>
+              <FileName>App_Task2.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\App\App_Task2.c</FilePath>
+            </File>
+            <File>
+              <FileName>App_Task2.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\App\App_Task2.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
           <GroupName>source/Com</GroupName>
+          <Files>
+            <File>
+              <FileName>cJSON.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Com\cJSON.c</FilePath>
+            </File>
+            <File>
+              <FileName>cJSON.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Com\cJSON.h</FilePath>
+            </File>
+          </Files>
         </Group>
         <Group>
           <GroupName>source/Int</GroupName>
@@ -884,6 +916,126 @@
               <FileName>Int_W5500.h</FileName>
               <FileType>5</FileType>
               <FilePath>..\source\Int\eth\Int_W5500.h</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>Int/mqtt</GroupName>
+          <Files>
+            <File>
+              <FileName>mqtt_interface.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\mqtt_interface.c</FilePath>
+            </File>
+            <File>
+              <FileName>mqtt_interface.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\mqtt_interface.h</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTClient.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTClient.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTClient.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTClient.h</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTConnect.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTConnect.h</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTConnectClient.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTConnectClient.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTConnectServer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTConnectServer.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTDeserializePublish.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTDeserializePublish.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTFormat.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTFormat.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTFormat.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTFormat.h</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTPacket.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTPacket.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTPacket.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTPacket.h</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTPublish.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTPublish.h</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTSerializePublish.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTSerializePublish.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTSubscribe.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTSubscribe.h</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTSubscribeClient.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTSubscribeClient.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTSubscribeServer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTSubscribeServer.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTUnsubscribe.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTUnsubscribe.h</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTUnsubscribeClient.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTUnsubscribeClient.c</FilePath>
+            </File>
+            <File>
+              <FileName>MQTTUnsubscribeServer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\MQTTUnsubscribeServer.c</FilePath>
+            </File>
+            <File>
+              <FileName>StackTrace.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\MQTTPacket\src\StackTrace.h</FilePath>
+            </File>
+            <File>
+              <FileName>Int_MQTTClient.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\source\Int\MQTT\Int_MQTTClient.c</FilePath>
+            </File>
+            <File>
+              <FileName>Int_MQTTClient.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\MQTT\Int_MQTTClient.h</FilePath>
             </File>
           </Files>
         </Group>

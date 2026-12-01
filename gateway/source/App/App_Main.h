@@ -3,7 +3,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "stdio.h"
-
+#include "Int_MQTTClient.h"
 //1.测试freeRTOS任务创建
 void App_Main(void);
 
