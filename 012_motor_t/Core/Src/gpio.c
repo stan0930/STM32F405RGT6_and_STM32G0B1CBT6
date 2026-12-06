@@ -56,6 +56,8 @@ void MX_GPIO_Init(void)
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(MOTOR_EN_GPIO_Port, MOTOR_EN_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(ENCODER_EN_GPIO_Port, ENCODER_EN_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(ENCODER_MODE_GPIO_Port, ENCODER_MODE_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : MOTOR_DIR_Pin */
   GPIO_InitStruct.Pin = MOTOR_DIR_Pin;
@@ -70,6 +72,18 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(MOTOR_EN_GPIO_Port, &GPIO_InitStruct);
+
+  /* Encoder level shifter OE and MT6701 MODE outputs. */
+  GPIO_InitStruct.Pin = ENCODER_EN_Pin;
+  HAL_GPIO_Init(ENCODER_EN_GPIO_Port, &GPIO_InitStruct);
+  GPIO_InitStruct.Pin = ENCODER_MODE_Pin;
+  HAL_GPIO_Init(ENCODER_MODE_GPIO_Port, &GPIO_InitStruct);
+
+  /* Z is also CSN in I2C mode; keep it high until ABZ mode is selected. */
+  GPIO_InitStruct.Pin = ENCODER_Z_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_INPUT;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(ENCODER_Z_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pin : x_zero_Pin */
   GPIO_InitStruct.Pin = x_zero_Pin;

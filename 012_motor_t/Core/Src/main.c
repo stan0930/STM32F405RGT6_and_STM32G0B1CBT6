@@ -25,6 +25,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "App_Main.h"
+#include "Int_Encoder.h"
+#include "Int_Motor_Ext.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -90,6 +92,8 @@ int main(void)
   MX_GPIO_Init();
   MX_UART5_Init();
   MX_TIM5_Init();
+  MX_TIM1_Init();
+  MX_TIM6_Init();
   /* USER CODE BEGIN 2 */
   App_Main();
   /* USER CODE END 2 */
@@ -101,8 +105,14 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    printf("%f\n",Int_Motor_GetSpeed());
-    HAL_Delay(10);
+    // 一次读取编码器,将反馈计数换算为等效电机步数(1600 步/圈)。
+    int32_t encoder_count = Int_Encoder_GetNumber();
+    uint32_t counts_per_turn = Int_Encoder_GetCountsPerTurn();
+    int32_t step = (int32_t)((int64_t)encoder_count * 1600 / counts_per_turn);
+    printf("encoder_cnt:%ld, step:%ld, speed:%.1f, distance_mm:%.3f\r\n",
+           (long)encoder_count, (long)step, Int_MotorExt_GetSpeed(),
+           encoder_count * 8.0 / counts_per_turn);
+    HAL_Delay(50);
   }
   /* USER CODE END 3 */
 }

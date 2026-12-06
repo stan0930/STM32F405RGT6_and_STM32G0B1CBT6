@@ -59,6 +59,13 @@ void Error_Handler(void);
 /* Private defines -----------------------------------------------------------*/
 #define MOTOR_DIR_Pin GPIO_PIN_4
 #define MOTOR_DIR_GPIO_Port GPIOA
+#define ENCODER_EN_Pin GPIO_PIN_1
+#define ENCODER_EN_GPIO_Port GPIOB
+#define ENCODER_MODE_Pin GPIO_PIN_9
+#define ENCODER_MODE_GPIO_Port GPIOC
+#define ENCODER_Z_Pin GPIO_PIN_10
+#define ENCODER_Z_GPIO_Port GPIOA
+#define ENCODER_Z_EXTI_IRQn EXTI15_10_IRQn
 #define MOTOR_EN_Pin GPIO_PIN_2
 #define MOTOR_EN_GPIO_Port GPIOB
 #define x_zero_Pin GPIO_PIN_12

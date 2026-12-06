@@ -681,6 +681,11 @@
               <FileType>1</FileType>
               <FilePath>..\source\App\App_Main.c</FilePath>
             </File>
+            <File>
+              <FileName>App_Main.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\App\App_Main.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -690,6 +695,11 @@
               <FileName>Com_DWT.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\source\Com\Com_DWT.c</FilePath>
+            </File>
+            <File>
+              <FileName>Com_DWT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Com\Com_DWT.h</FilePath>
             </File>
           </Files>
         </Group>
@@ -706,6 +716,16 @@
               <FileType>1</FileType>
               <FilePath>..\source\Int\Int_Encoder.c</FilePath>
             </File>
+            <File>
+              <FileName>Int_Encoder.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\Int_Encoder.h</FilePath>
+            </File>
+            <File>
+              <FileName>Int_Motor.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Int\Int_Motor.h</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -715,6 +735,11 @@
               <FileName>Dri_I2C.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\source\Dri\Dri_I2C.c</FilePath>
+            </File>
+            <File>
+              <FileName>Dri_I2C.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\source\Dri\Dri_I2C.h</FilePath>
             </File>
           </Files>
         </Group>
