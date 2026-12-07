@@ -56,7 +56,6 @@ static void Int_MQTTClient_CreateMQTTClient(void){
         printf("MQTT connection to broker failed\n");
     }
 
-    //MQTT订阅主题  收
     //第一个参数：MQTT客户端 第二个参数：订阅主题 第三个参数：QOS 第四个参数：接收回调函数
     MQTTSubscribe(&mqttClient, TOPIC, QOS0,mqtt_receive_handler);
 

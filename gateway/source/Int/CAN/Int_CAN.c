@@ -30,8 +30,8 @@ void Int_CAN_SendData(uint16_t send_msg_id,uint8_t DLC,uint8_t * data){
     //2.有空闲邮箱，可以发送数据！
     FDCAN_TxHeaderTypeDef TxHeader;
     TxHeader.Identifier = send_msg_id;  //数据帧的id
-    TxHeader.IdType = FDCAN_STANDARD_ID;//数据帧的类型
-    TxHeader.TxFrameType = FDCAN_STANDARD_ID;//数据帧类型
+    TxHeader.IdType = FDCAN_STANDARD_ID;//这个canid的类型，这个 CAN ID 是标准 ID，还是扩展 ID？
+    TxHeader.TxFrameType = FDCAN_STANDARD_ID;//FDCAN_DATA_FRAME 这帧是数据帧，还是远程帧？
     TxHeader.DataLength = DLC;              //数据帧长度
     TxHeader.BitRateSwitch = FDCAN_BRS_OFF;//是否使用高速波特率
     TxHeader.FDFormat = FDCAN_CLASSIC_CAN;//是否使用FD格式

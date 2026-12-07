@@ -7,9 +7,9 @@ static void print_network_info(void);
 /* network information */
 wiz_NetInfo default_net_info = {
     .mac = {0x00, 0x08, 0xdc, 0x12, 0x22, 0x12},
-    .ip = {192, 168, 67, 254},
-    .gw = {192, 168, 67, 1},
-    .sn = {255, 255, 255, 0},
+    .ip = {192, 168, 67, 254},//ip地址
+    .gw = {192, 168, 67, 1},//网关地址
+    .sn = {255, 255, 255, 0},//子网掩码
 }; // static ip
 
 void Int_W5500_Init(void){

@@ -10,6 +10,6 @@
 
 void console_to_gateway(void *params);
 
-void console_to_gateway_cb(void *payload);
+void console_to_gateway_cb(char *payload);
 
 #endif

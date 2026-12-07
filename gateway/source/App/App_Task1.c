@@ -18,7 +18,7 @@ void console_to_gateway(void *params){
 
 //接收到的json的数据
 //c语言中没有json数据的概念，本质json形式的字符串*payload
-void console_to_gateway_cb(void *payload){
+void console_to_gateway_cb(char *payload){
     cJSON *root = cJSON_Parse(payload);
 
     //提取JSON键值对
